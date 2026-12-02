@@ -13,7 +13,7 @@
  },
  "unit": "MODIS-Aqua-equivalent occupied 1 km² grid cells",
  "timezone": "UTC",
- "generated_utc": "2026-11-30T20:21:01+00:00",
+ "generated_utc": "2026-12-02T04:37:46+00:00",
  "model": {
   "name": "california-modis-aqua-poisson-glm",
   "target": "MODIS-Aqua occupied 1 km cells per co-detected overpass",
@@ -113,12 +113,12 @@
  },
  "warning": "Activity index in MODIS-Aqua-equivalent occupied cells; not burned area, not a fire count, and not a detection-precision estimate. Days without observations are absent, not zero.",
  "stats": {
-  "days_reported": 8623,
-  "total_activity": 135718.8,
+  "days_reported": 8624,
+  "total_activity": 135720.6,
   "peak_day": "2020-09-08",
   "peak_activity": 1920.527,
   "first_day": "2000-11-01",
-  "last_day": "2026-11-30"
+  "last_day": "2026-12-01"
  },
  "months": [
   {
@@ -2311,6 +2311,13 @@
    "days_reported": 30,
    "peak_day": "2026-11-12",
    "peak_activity": 34.166
+  },
+  {
+   "month": "2026-12",
+   "activity": 1.867,
+   "days_reported": 1,
+   "peak_day": "2026-12-01",
+   "peak_activity": 1.867
   }
  ],
  "daily": [
@@ -229863,6 +229870,32 @@
     "frp_mw": 5.4,
     "viirs_cells": 4,
     "viirs_detections": 5
+   },
+   "epochs": [
+    "2.0NRT"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 1.867,
+   "frp_mw": 350.0,
+   "viirs_cells": 26,
+   "viirs_detections": 39,
+   "day": {
+    "activity": 1.632,
+    "passes": 2,
+    "frp_mw": 331.9,
+    "viirs_cells": 19,
+    "viirs_detections": 30
+   },
+   "night": {
+    "activity": 0.235,
+    "passes": 1,
+    "frp_mw": 18.1,
+    "viirs_cells": 7,
+    "viirs_detections": 9
    },
    "epochs": [
     "2.0NRT"
