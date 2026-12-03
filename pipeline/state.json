@@ -2,7 +2,7 @@
  "schema_version": 1,
  "region_id": "california-state",
  "model": "california-modis-aqua-poisson-glm",
- "updated_utc": "2026-12-02T04:37:46+00:00",
+ "updated_utc": "2026-12-03T09:10:48+00:00",
  "days": {
   "2000-11-01": {
    "date": "2000-11-01",
@@ -227579,6 +227579,32 @@
     "frp_mw": 18.1,
     "viirs_cells": 7,
     "viirs_detections": 9
+   },
+   "epochs": [
+    "2.0NRT"
+   ]
+  },
+  "2026-12-02": {
+   "date": "2026-12-02",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 18.986,
+   "frp_mw": 1628.9,
+   "viirs_cells": 194,
+   "viirs_detections": 276,
+   "day": {
+    "activity": 10.022,
+    "passes": 1,
+    "frp_mw": 1272.2,
+    "viirs_cells": 99,
+    "viirs_detections": 127
+   },
+   "night": {
+    "activity": 8.964,
+    "passes": 1,
+    "frp_mw": 356.7,
+    "viirs_cells": 95,
+    "viirs_detections": 149
    },
    "epochs": [
     "2.0NRT"
