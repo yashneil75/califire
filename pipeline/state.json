@@ -2,7 +2,7 @@
  "schema_version": 1,
  "region_id": "california-state",
  "model": "california-modis-aqua-poisson-glm",
- "updated_utc": "2026-12-04T16:02:42+00:00",
+ "updated_utc": "2026-12-05T16:26:49+00:00",
  "days": {
   "2000-11-01": {
    "date": "2000-11-01",
@@ -227640,16 +227640,16 @@
    "date": "2026-12-04",
    "status": "nrt",
    "sensor": "NOAA20",
-   "activity": 0.25,
-   "frp_mw": 57.1,
-   "viirs_cells": 20,
-   "viirs_detections": 26,
+   "activity": 3.934,
+   "frp_mw": 404.8,
+   "viirs_cells": 45,
+   "viirs_detections": 65,
    "day": {
-    "activity": 0,
-    "passes": 0,
-    "frp_mw": 0,
-    "viirs_cells": 0,
-    "viirs_detections": 0
+    "activity": 3.684,
+    "passes": 1,
+    "frp_mw": 347.7,
+    "viirs_cells": 25,
+    "viirs_detections": 39
    },
    "night": {
     "activity": 0.25,
@@ -227660,6 +227660,33 @@
    },
    "epochs": [
     "2.0NRT"
+   ]
+  },
+  "2026-12-05": {
+   "date": "2026-12-05",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 1.535,
+   "frp_mw": 120.2,
+   "viirs_cells": 47,
+   "viirs_detections": 62,
+   "day": {
+    "activity": 0,
+    "passes": 0,
+    "frp_mw": 0,
+    "viirs_cells": 0,
+    "viirs_detections": 0
+   },
+   "night": {
+    "activity": 1.535,
+    "passes": 2,
+    "frp_mw": 120.2,
+    "viirs_cells": 47,
+    "viirs_detections": 62
+   },
+   "epochs": [
+    "2.0NRT",
+    "2.1URT"
    ]
   }
  }
