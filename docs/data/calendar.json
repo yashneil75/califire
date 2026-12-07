@@ -13,7 +13,7 @@
  },
  "unit": "MODIS-Aqua-equivalent occupied 1 km² grid cells",
  "timezone": "UTC",
- "generated_utc": "2026-12-06T16:27:19+00:00",
+ "generated_utc": "2026-12-07T20:51:39+00:00",
  "model": {
   "name": "california-modis-aqua-poisson-glm",
   "target": "MODIS-Aqua occupied 1 km cells per co-detected overpass",
@@ -113,12 +113,12 @@
  },
  "warning": "Activity index in MODIS-Aqua-equivalent occupied cells; not burned area, not a fire count, and not a detection-precision estimate. Days without observations are absent, not zero.",
  "stats": {
-  "days_reported": 8629,
-  "total_activity": 135747.9,
+  "days_reported": 8630,
+  "total_activity": 135748.3,
   "peak_day": "2020-09-08",
   "peak_activity": 1920.527,
   "first_day": "2000-11-01",
-  "last_day": "2026-12-06"
+  "last_day": "2026-12-07"
  },
  "months": [
   {
@@ -2314,8 +2314,8 @@
   },
   {
    "month": "2026-12",
-   "activity": 29.184,
-   "days_reported": 6,
+   "activity": 29.506,
+   "days_reported": 7,
    "peak_day": "2026-12-02",
    "peak_activity": 18.986
   }
@@ -230009,16 +230009,16 @@
    "date": "2026-12-06",
    "status": "nrt",
    "sensor": "NOAA20",
-   "activity": 0.007,
-   "frp_mw": 5.1,
-   "viirs_cells": 6,
-   "viirs_detections": 6,
+   "activity": 0.157,
+   "frp_mw": 63.2,
+   "viirs_cells": 17,
+   "viirs_detections": 20,
    "day": {
-    "activity": 0,
-    "passes": 0,
-    "frp_mw": 0,
-    "viirs_cells": 0,
-    "viirs_detections": 0
+    "activity": 0.15,
+    "passes": 2,
+    "frp_mw": 58.1,
+    "viirs_cells": 11,
+    "viirs_detections": 14
    },
    "night": {
     "activity": 0.007,
@@ -230029,6 +230029,33 @@
    },
    "epochs": [
     "2.0NRT"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 0.172,
+   "frp_mw": 42.8,
+   "viirs_cells": 28,
+   "viirs_detections": 29,
+   "day": {
+    "activity": 0.0,
+    "passes": 1,
+    "frp_mw": 17.3,
+    "viirs_cells": 3,
+    "viirs_detections": 3
+   },
+   "night": {
+    "activity": 0.172,
+    "passes": 1,
+    "frp_mw": 25.5,
+    "viirs_cells": 25,
+    "viirs_detections": 26
+   },
+   "epochs": [
+    "2.0NRT",
+    "2.1URT"
    ]
   }
  ]
