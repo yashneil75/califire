@@ -13,7 +13,7 @@
  },
  "unit": "MODIS-Aqua-equivalent occupied 1 km² grid cells",
  "timezone": "UTC",
- "generated_utc": "2026-12-12T23:12:05+00:00",
+ "generated_utc": "2026-12-13T22:56:11+00:00",
  "model": {
   "name": "california-modis-aqua-poisson-glm",
   "target": "MODIS-Aqua occupied 1 km cells per co-detected overpass",
@@ -113,12 +113,12 @@
  },
  "warning": "Activity index in MODIS-Aqua-equivalent occupied cells; not burned area, not a fire count, and not a detection-precision estimate. Days without observations are absent, not zero.",
  "stats": {
-  "days_reported": 8635,
-  "total_activity": 135834.3,
+  "days_reported": 8636,
+  "total_activity": 135835.0,
   "peak_day": "2020-09-08",
   "peak_activity": 1920.527,
   "first_day": "2000-11-01",
-  "last_day": "2026-12-12"
+  "last_day": "2026-12-13"
  },
  "months": [
   {
@@ -2314,8 +2314,8 @@
   },
   {
    "month": "2026-12",
-   "activity": 115.529,
-   "days_reported": 12,
+   "activity": 116.21,
+   "days_reported": 13,
    "peak_day": "2026-12-08",
    "peak_activity": 29.721
   }
@@ -230165,16 +230165,16 @@
    "date": "2026-12-12",
    "status": "nrt",
    "sensor": "NOAA20",
-   "activity": 0.848,
-   "frp_mw": 836.9,
+   "activity": 0.894,
+   "frp_mw": 554.7,
    "viirs_cells": 48,
-   "viirs_detections": 61,
+   "viirs_detections": 56,
    "day": {
-    "activity": 0.55,
+    "activity": 0.596,
     "passes": 2,
-    "frp_mw": 799.9,
+    "frp_mw": 517.7,
     "viirs_cells": 19,
-    "viirs_detections": 27
+    "viirs_detections": 22
    },
    "night": {
     "activity": 0.298,
@@ -230182,6 +230182,32 @@
     "frp_mw": 37.0,
     "viirs_cells": 29,
     "viirs_detections": 34
+   },
+   "epochs": [
+    "2.0NRT"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 0.635,
+   "frp_mw": 109.1,
+   "viirs_cells": 44,
+   "viirs_detections": 47,
+   "day": {
+    "activity": 0.305,
+    "passes": 1,
+    "frp_mw": 75.0,
+    "viirs_cells": 10,
+    "viirs_detections": 12
+   },
+   "night": {
+    "activity": 0.33,
+    "passes": 1,
+    "frp_mw": 34.1,
+    "viirs_cells": 34,
+    "viirs_detections": 35
    },
    "epochs": [
     "2.0NRT",
