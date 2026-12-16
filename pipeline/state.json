@@ -2,7 +2,7 @@
  "schema_version": 1,
  "region_id": "california-state",
  "model": "california-modis-aqua-poisson-glm",
- "updated_utc": "2026-12-16T02:59:13+00:00",
+ "updated_utc": "2026-12-16T18:04:44+00:00",
  "days": {
   "2000-11-01": {
    "date": "2000-11-01",
@@ -222334,64 +222334,64 @@
   },
   "2026-09-01": {
    "date": "2026-09-01",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 10.398,
-   "frp_mw": 2252.7,
-   "viirs_cells": 90,
-   "viirs_detections": 170,
+   "activity": 15.873,
+   "frp_mw": 2231.1,
+   "viirs_cells": 71,
+   "viirs_detections": 147,
    "day": {
-    "activity": 7.658,
+    "activity": 10.04,
     "passes": 1,
     "frp_mw": 1903.0,
-    "viirs_cells": 26,
+    "viirs_cells": 27,
     "viirs_detections": 48
    },
    "night": {
-    "activity": 2.74,
+    "activity": 5.833,
     "passes": 1,
-    "frp_mw": 349.6,
-    "viirs_cells": 64,
-    "viirs_detections": 122
+    "frp_mw": 328.1,
+    "viirs_cells": 44,
+    "viirs_detections": 99
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-02": {
    "date": "2026-09-02",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 1.123,
-   "frp_mw": 569.9,
-   "viirs_cells": 54,
-   "viirs_detections": 67,
+   "activity": 1.041,
+   "frp_mw": 545.8,
+   "viirs_cells": 28,
+   "viirs_detections": 39,
    "day": {
-    "activity": 0.686,
+    "activity": 0.678,
     "passes": 1,
     "frp_mw": 458.0,
     "viirs_cells": 10,
     "viirs_detections": 12
    },
    "night": {
-    "activity": 0.437,
+    "activity": 0.363,
     "passes": 1,
-    "frp_mw": 111.9,
-    "viirs_cells": 44,
-    "viirs_detections": 55
+    "frp_mw": 87.8,
+    "viirs_cells": 18,
+    "viirs_detections": 27
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-03": {
    "date": "2026-09-03",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.213,
-   "frp_mw": 108.4,
-   "viirs_cells": 40,
-   "viirs_detections": 44,
+   "activity": 0.119,
+   "frp_mw": 85.8,
+   "viirs_cells": 18,
+   "viirs_detections": 20,
    "day": {
     "activity": 0.019,
     "passes": 1,
@@ -222400,24 +222400,24 @@
     "viirs_detections": 5
    },
    "night": {
-    "activity": 0.194,
+    "activity": 0.1,
     "passes": 2,
-    "frp_mw": 70.8,
-    "viirs_cells": 35,
-    "viirs_detections": 39
+    "frp_mw": 48.1,
+    "viirs_cells": 13,
+    "viirs_detections": 15
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-04": {
    "date": "2026-09-04",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.085,
-   "frp_mw": 152.7,
-   "viirs_cells": 36,
-   "viirs_detections": 51,
+   "activity": 0.062,
+   "frp_mw": 132.9,
+   "viirs_cells": 21,
+   "viirs_detections": 31,
    "day": {
     "activity": 0.018,
     "passes": 2,
@@ -222426,24 +222426,24 @@
     "viirs_detections": 12
    },
    "night": {
-    "activity": 0.067,
+    "activity": 0.044,
     "passes": 2,
-    "frp_mw": 61.1,
-    "viirs_cells": 27,
-    "viirs_detections": 39
+    "frp_mw": 41.2,
+    "viirs_cells": 12,
+    "viirs_detections": 19
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-05": {
    "date": "2026-09-05",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.292,
-   "frp_mw": 142.1,
-   "viirs_cells": 34,
-   "viirs_detections": 40,
+   "activity": 0.253,
+   "frp_mw": 125.6,
+   "viirs_cells": 17,
+   "viirs_detections": 22,
    "day": {
     "activity": 0.16,
     "passes": 2,
@@ -222452,24 +222452,24 @@
     "viirs_detections": 10
    },
    "night": {
-    "activity": 0.132,
+    "activity": 0.093,
     "passes": 2,
-    "frp_mw": 38.5,
-    "viirs_cells": 24,
-    "viirs_detections": 30
+    "frp_mw": 22.0,
+    "viirs_cells": 7,
+    "viirs_detections": 12
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-06": {
    "date": "2026-09-06",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.043,
-   "frp_mw": 48.7,
-   "viirs_cells": 21,
-   "viirs_detections": 22,
+   "activity": 0.015,
+   "frp_mw": 36.3,
+   "viirs_cells": 11,
+   "viirs_detections": 12,
    "day": {
     "activity": 0.004,
     "passes": 1,
@@ -222478,50 +222478,50 @@
     "viirs_detections": 2
    },
    "night": {
-    "activity": 0.039,
+    "activity": 0.011,
     "passes": 1,
-    "frp_mw": 19.2,
-    "viirs_cells": 19,
-    "viirs_detections": 20
+    "frp_mw": 6.7,
+    "viirs_cells": 9,
+    "viirs_detections": 10
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-07": {
    "date": "2026-09-07",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.77,
-   "frp_mw": 101.3,
-   "viirs_cells": 23,
-   "viirs_detections": 31,
+   "activity": 1.062,
+   "frp_mw": 92.3,
+   "viirs_cells": 15,
+   "viirs_detections": 22,
    "day": {
-    "activity": 0.748,
+    "activity": 1.042,
     "passes": 1,
-    "frp_mw": 54.0,
-    "viirs_cells": 8,
-    "viirs_detections": 14
+    "frp_mw": 51.7,
+    "viirs_cells": 7,
+    "viirs_detections": 13
    },
    "night": {
-    "activity": 0.022,
+    "activity": 0.02,
     "passes": 1,
-    "frp_mw": 47.3,
-    "viirs_cells": 15,
-    "viirs_detections": 17
+    "frp_mw": 40.6,
+    "viirs_cells": 8,
+    "viirs_detections": 9
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-08": {
    "date": "2026-09-08",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.109,
-   "frp_mw": 214.8,
-   "viirs_cells": 27,
-   "viirs_detections": 30,
+   "activity": 0.076,
+   "frp_mw": 196.1,
+   "viirs_cells": 10,
+   "viirs_detections": 12,
    "day": {
     "activity": 0.076,
     "passes": 1,
@@ -222530,232 +222530,232 @@
     "viirs_detections": 10
    },
    "night": {
-    "activity": 0.033,
+    "activity": 0.0,
     "passes": 1,
-    "frp_mw": 27.6,
-    "viirs_cells": 19,
-    "viirs_detections": 20
+    "frp_mw": 8.9,
+    "viirs_cells": 2,
+    "viirs_detections": 2
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-09": {
    "date": "2026-09-09",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 0.088,
-   "frp_mw": 142.5,
-   "viirs_cells": 23,
-   "viirs_detections": 27,
+   "activity": 0.743,
+   "frp_mw": 290.6,
+   "viirs_cells": 22,
+   "viirs_detections": 26,
    "day": {
-    "activity": 0.081,
-    "passes": 1,
-    "frp_mw": 128.4,
-    "viirs_cells": 11,
-    "viirs_detections": 12
+    "activity": 0.741,
+    "passes": 2,
+    "frp_mw": 285.5,
+    "viirs_cells": 16,
+    "viirs_detections": 18
    },
    "night": {
-    "activity": 0.007,
+    "activity": 0.002,
     "passes": 2,
-    "frp_mw": 14.1,
-    "viirs_cells": 12,
-    "viirs_detections": 15
+    "frp_mw": 5.1,
+    "viirs_cells": 6,
+    "viirs_detections": 8
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-10": {
    "date": "2026-09-10",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 31.191,
-   "frp_mw": 2229.9,
-   "viirs_cells": 51,
-   "viirs_detections": 78,
+   "activity": 31.254,
+   "frp_mw": 2217.4,
+   "viirs_cells": 42,
+   "viirs_detections": 68,
    "day": {
-    "activity": 31.141,
+    "activity": 31.239,
     "passes": 2,
     "frp_mw": 2207.3,
     "viirs_cells": 36,
     "viirs_detections": 61
    },
    "night": {
-    "activity": 0.05,
+    "activity": 0.015,
     "passes": 2,
-    "frp_mw": 22.6,
-    "viirs_cells": 15,
-    "viirs_detections": 17
+    "frp_mw": 10.1,
+    "viirs_cells": 6,
+    "viirs_detections": 7
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-11": {
    "date": "2026-09-11",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 10.481,
-   "frp_mw": 1547.4,
-   "viirs_cells": 60,
-   "viirs_detections": 152,
+   "activity": 9.813,
+   "frp_mw": 1531.3,
+   "viirs_cells": 44,
+   "viirs_detections": 134,
    "day": {
-    "activity": 6.845,
+    "activity": 6.844,
     "passes": 2,
-    "frp_mw": 836.4,
-    "viirs_cells": 19,
-    "viirs_detections": 37
+    "frp_mw": 835.1,
+    "viirs_cells": 18,
+    "viirs_detections": 36
    },
    "night": {
-    "activity": 3.636,
+    "activity": 2.969,
     "passes": 1,
-    "frp_mw": 710.9,
-    "viirs_cells": 41,
-    "viirs_detections": 115
+    "frp_mw": 696.2,
+    "viirs_cells": 26,
+    "viirs_detections": 98
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-12": {
    "date": "2026-09-12",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 3.266,
-   "frp_mw": 982.6,
-   "viirs_cells": 55,
-   "viirs_detections": 104,
+   "activity": 4.876,
+   "frp_mw": 958.2,
+   "viirs_cells": 29,
+   "viirs_detections": 75,
    "day": {
-    "activity": 2.145,
+    "activity": 2.123,
     "passes": 1,
     "frp_mw": 820.6,
     "viirs_cells": 11,
     "viirs_detections": 32
    },
    "night": {
-    "activity": 1.121,
+    "activity": 2.753,
     "passes": 1,
-    "frp_mw": 162.0,
-    "viirs_cells": 44,
-    "viirs_detections": 72
+    "frp_mw": 137.6,
+    "viirs_cells": 18,
+    "viirs_detections": 43
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-13": {
    "date": "2026-09-13",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 1.792,
-   "frp_mw": 462.5,
-   "viirs_cells": 56,
-   "viirs_detections": 94,
+   "activity": 1.632,
+   "frp_mw": 448.7,
+   "viirs_cells": 41,
+   "viirs_detections": 78,
    "day": {
-    "activity": 1.082,
+    "activity": 1.068,
     "passes": 1,
     "frp_mw": 223.4,
     "viirs_cells": 16,
     "viirs_detections": 24
    },
    "night": {
-    "activity": 0.71,
+    "activity": 0.564,
     "passes": 2,
-    "frp_mw": 239.1,
-    "viirs_cells": 40,
-    "viirs_detections": 70
+    "frp_mw": 225.3,
+    "viirs_cells": 25,
+    "viirs_detections": 54
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-14": {
    "date": "2026-09-14",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 1.885,
-   "frp_mw": 515.4,
-   "viirs_cells": 33,
-   "viirs_detections": 45,
+   "activity": 2.344,
+   "frp_mw": 502.4,
+   "viirs_cells": 21,
+   "viirs_detections": 33,
    "day": {
-    "activity": 1.833,
+    "activity": 2.312,
     "passes": 2,
     "frp_mw": 491.2,
     "viirs_cells": 13,
     "viirs_detections": 22
    },
    "night": {
-    "activity": 0.052,
+    "activity": 0.032,
     "passes": 2,
-    "frp_mw": 24.1,
-    "viirs_cells": 20,
-    "viirs_detections": 23
+    "frp_mw": 11.1,
+    "viirs_cells": 8,
+    "viirs_detections": 11
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-15": {
    "date": "2026-09-15",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 1.031,
-   "frp_mw": 1201.1,
-   "viirs_cells": 67,
-   "viirs_detections": 93,
+   "activity": 0.997,
+   "frp_mw": 1188.3,
+   "viirs_cells": 58,
+   "viirs_detections": 83,
    "day": {
-    "activity": 0.92,
+    "activity": 0.916,
     "passes": 2,
     "frp_mw": 1156.3,
     "viirs_cells": 47,
     "viirs_detections": 66
    },
    "night": {
-    "activity": 0.111,
+    "activity": 0.081,
     "passes": 2,
-    "frp_mw": 44.7,
-    "viirs_cells": 20,
-    "viirs_detections": 27
+    "frp_mw": 32.0,
+    "viirs_cells": 11,
+    "viirs_detections": 17
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-16": {
    "date": "2026-09-16",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 6.774,
-   "frp_mw": 4842.6,
-   "viirs_cells": 75,
-   "viirs_detections": 125,
+   "activity": 9.27,
+   "frp_mw": 4826.3,
+   "viirs_cells": 66,
+   "viirs_detections": 112,
    "day": {
-    "activity": 5.183,
+    "activity": 5.177,
     "passes": 2,
-    "frp_mw": 3196.5,
+    "frp_mw": 3193.6,
     "viirs_cells": 43,
-    "viirs_detections": 69
+    "viirs_detections": 68
    },
    "night": {
-    "activity": 1.591,
-    "passes": 2,
-    "frp_mw": 1646.2,
-    "viirs_cells": 32,
-    "viirs_detections": 56
+    "activity": 4.093,
+    "passes": 1,
+    "frp_mw": 1632.7,
+    "viirs_cells": 23,
+    "viirs_detections": 44
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-17": {
    "date": "2026-09-17",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 7.163,
-   "frp_mw": 1591.7,
-   "viirs_cells": 65,
-   "viirs_detections": 159,
+   "activity": 6.936,
+   "frp_mw": 1583.6,
+   "viirs_cells": 56,
+   "viirs_detections": 148,
    "day": {
     "activity": 4.719,
     "passes": 1,
@@ -222764,24 +222764,24 @@
     "viirs_detections": 56
    },
    "night": {
-    "activity": 2.444,
+    "activity": 2.217,
     "passes": 1,
-    "frp_mw": 521.8,
-    "viirs_cells": 37,
-    "viirs_detections": 103
+    "frp_mw": 513.7,
+    "viirs_cells": 28,
+    "viirs_detections": 92
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-18": {
    "date": "2026-09-18",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 11.104,
-   "frp_mw": 1938.8,
-   "viirs_cells": 68,
-   "viirs_detections": 159,
+   "activity": 11.875,
+   "frp_mw": 1916.6,
+   "viirs_cells": 43,
+   "viirs_detections": 132,
    "day": {
     "activity": 7.333,
     "passes": 1,
@@ -222790,24 +222790,24 @@
     "viirs_detections": 57
    },
    "night": {
-    "activity": 3.771,
+    "activity": 4.542,
     "passes": 1,
-    "frp_mw": 768.9,
-    "viirs_cells": 48,
-    "viirs_detections": 102
+    "frp_mw": 746.7,
+    "viirs_cells": 23,
+    "viirs_detections": 75
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-19": {
    "date": "2026-09-19",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 5.459,
-   "frp_mw": 1353.3,
-   "viirs_cells": 68,
-   "viirs_detections": 135,
+   "activity": 5.284,
+   "frp_mw": 1338.1,
+   "viirs_cells": 56,
+   "viirs_detections": 121,
    "day": {
     "activity": 3.0,
     "passes": 1,
@@ -222816,24 +222816,24 @@
     "viirs_detections": 42
    },
    "night": {
-    "activity": 2.459,
+    "activity": 2.284,
     "passes": 2,
-    "frp_mw": 466.0,
-    "viirs_cells": 47,
-    "viirs_detections": 93
+    "frp_mw": 450.7,
+    "viirs_cells": 35,
+    "viirs_detections": 79
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-20": {
    "date": "2026-09-20",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 2.217,
-   "frp_mw": 954.0,
-   "viirs_cells": 50,
-   "viirs_detections": 148,
+   "activity": 2.794,
+   "frp_mw": 938.6,
+   "viirs_cells": 38,
+   "viirs_detections": 131,
    "day": {
     "activity": 0.001,
     "passes": 1,
@@ -222842,24 +222842,24 @@
     "viirs_detections": 3
    },
    "night": {
-    "activity": 2.216,
+    "activity": 2.793,
     "passes": 2,
-    "frp_mw": 923.4,
-    "viirs_cells": 48,
-    "viirs_detections": 145
+    "frp_mw": 908.0,
+    "viirs_cells": 36,
+    "viirs_detections": 128
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-21": {
    "date": "2026-09-21",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 3.604,
-   "frp_mw": 897.1,
-   "viirs_cells": 46,
-   "viirs_detections": 86,
+   "activity": 3.902,
+   "frp_mw": 889.0,
+   "viirs_cells": 41,
+   "viirs_detections": 80,
    "day": {
     "activity": 0.066,
     "passes": 2,
@@ -222868,50 +222868,50 @@
     "viirs_detections": 17
    },
    "night": {
-    "activity": 3.538,
-    "passes": 2,
-    "frp_mw": 698.6,
-    "viirs_cells": 30,
-    "viirs_detections": 69
+    "activity": 3.836,
+    "passes": 1,
+    "frp_mw": 690.5,
+    "viirs_cells": 25,
+    "viirs_detections": 63
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-22": {
    "date": "2026-09-22",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 11.408,
-   "frp_mw": 1383.5,
-   "viirs_cells": 56,
-   "viirs_detections": 115,
+   "activity": 10.213,
+   "frp_mw": 1373.6,
+   "viirs_cells": 47,
+   "viirs_detections": 104,
    "day": {
-    "activity": 8.853,
+    "activity": 7.08,
     "passes": 1,
     "frp_mw": 978.1,
     "viirs_cells": 24,
     "viirs_detections": 47
    },
    "night": {
-    "activity": 2.555,
+    "activity": 3.133,
     "passes": 1,
-    "frp_mw": 405.3,
-    "viirs_cells": 32,
-    "viirs_detections": 68
+    "frp_mw": 395.5,
+    "viirs_cells": 23,
+    "viirs_detections": 57
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-23": {
    "date": "2026-09-23",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 9.747,
-   "frp_mw": 1562.4,
-   "viirs_cells": 96,
-   "viirs_detections": 177,
+   "activity": 9.683,
+   "frp_mw": 1535.8,
+   "viirs_cells": 68,
+   "viirs_detections": 146,
    "day": {
     "activity": 8.481,
     "passes": 1,
@@ -222920,102 +222920,102 @@
     "viirs_detections": 83
    },
    "night": {
-    "activity": 1.266,
+    "activity": 1.202,
     "passes": 1,
-    "frp_mw": 260.9,
-    "viirs_cells": 56,
-    "viirs_detections": 94
+    "frp_mw": 234.3,
+    "viirs_cells": 28,
+    "viirs_detections": 63
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-24": {
    "date": "2026-09-24",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 5.98,
-   "frp_mw": 956.2,
-   "viirs_cells": 73,
-   "viirs_detections": 120,
+   "activity": 6.067,
+   "frp_mw": 937.6,
+   "viirs_cells": 56,
+   "viirs_detections": 101,
    "day": {
-    "activity": 3.859,
+    "activity": 3.96,
     "passes": 1,
     "frp_mw": 602.4,
     "viirs_cells": 28,
     "viirs_detections": 38
    },
    "night": {
-    "activity": 2.121,
+    "activity": 2.107,
     "passes": 2,
-    "frp_mw": 353.8,
-    "viirs_cells": 45,
-    "viirs_detections": 82
+    "frp_mw": 335.1,
+    "viirs_cells": 28,
+    "viirs_detections": 63
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-25": {
    "date": "2026-09-25",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 6.955,
-   "frp_mw": 1392.5,
-   "viirs_cells": 70,
-   "viirs_detections": 117,
+   "activity": 7.844,
+   "frp_mw": 1368.4,
+   "viirs_cells": 52,
+   "viirs_detections": 96,
    "day": {
-    "activity": 5.504,
+    "activity": 5.903,
     "passes": 2,
     "frp_mw": 1046.6,
     "viirs_cells": 21,
     "viirs_detections": 36
    },
    "night": {
-    "activity": 1.451,
+    "activity": 1.941,
     "passes": 2,
-    "frp_mw": 346.0,
-    "viirs_cells": 49,
-    "viirs_detections": 81
+    "frp_mw": 321.8,
+    "viirs_cells": 31,
+    "viirs_detections": 60
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-26": {
    "date": "2026-09-26",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 14.865,
-   "frp_mw": 2382.3,
-   "viirs_cells": 76,
-   "viirs_detections": 134,
+   "activity": 16.237,
+   "frp_mw": 2365.6,
+   "viirs_cells": 58,
+   "viirs_detections": 115,
    "day": {
-    "activity": 13.422,
+    "activity": 13.767,
     "passes": 2,
-    "frp_mw": 1729.2,
-    "viirs_cells": 29,
-    "viirs_detections": 56
+    "frp_mw": 1728.1,
+    "viirs_cells": 27,
+    "viirs_detections": 55
    },
    "night": {
-    "activity": 1.443,
+    "activity": 2.47,
     "passes": 2,
-    "frp_mw": 653.1,
-    "viirs_cells": 47,
-    "viirs_detections": 78
+    "frp_mw": 637.5,
+    "viirs_cells": 31,
+    "viirs_detections": 60
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-27": {
    "date": "2026-09-27",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 3.955,
-   "frp_mw": 1161.9,
-   "viirs_cells": 32,
-   "viirs_detections": 74,
+   "activity": 5.682,
+   "frp_mw": 1159.1,
+   "viirs_cells": 27,
+   "viirs_detections": 69,
    "day": {
     "activity": 0.118,
     "passes": 2,
@@ -223024,24 +223024,24 @@
     "viirs_detections": 7
    },
    "night": {
-    "activity": 3.837,
+    "activity": 5.564,
     "passes": 1,
-    "frp_mw": 938.7,
-    "viirs_cells": 28,
-    "viirs_detections": 67
+    "frp_mw": 935.8,
+    "viirs_cells": 23,
+    "viirs_detections": 62
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-28": {
    "date": "2026-09-28",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 1.742,
-   "frp_mw": 587.5,
-   "viirs_cells": 63,
-   "viirs_detections": 110,
+   "activity": 0.233,
+   "frp_mw": 278.6,
+   "viirs_cells": 18,
+   "viirs_detections": 27,
    "day": {
     "activity": 0.233,
     "passes": 1,
@@ -223050,66 +223050,66 @@
     "viirs_detections": 27
    },
    "night": {
-    "activity": 1.509,
-    "passes": 1,
-    "frp_mw": 308.9,
-    "viirs_cells": 45,
-    "viirs_detections": 83
+    "activity": 0,
+    "passes": 0,
+    "frp_mw": 0,
+    "viirs_cells": 0,
+    "viirs_detections": 0
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-29": {
    "date": "2026-09-29",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 3.165,
-   "frp_mw": 726.7,
-   "viirs_cells": 70,
-   "viirs_detections": 104,
+   "activity": 2.909,
+   "frp_mw": 700.9,
+   "viirs_cells": 43,
+   "viirs_detections": 75,
    "day": {
-    "activity": 2.084,
+    "activity": 2.242,
     "passes": 1,
-    "frp_mw": 596.2,
-    "viirs_cells": 21,
-    "viirs_detections": 35
+    "frp_mw": 593.7,
+    "viirs_cells": 20,
+    "viirs_detections": 34
    },
    "night": {
-    "activity": 1.081,
+    "activity": 0.667,
     "passes": 1,
-    "frp_mw": 130.6,
-    "viirs_cells": 49,
-    "viirs_detections": 69
+    "frp_mw": 107.2,
+    "viirs_cells": 23,
+    "viirs_detections": 41
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-09-30": {
    "date": "2026-09-30",
-   "status": "nrt",
+   "status": "sp",
    "sensor": "SNPP",
-   "activity": 4.031,
-   "frp_mw": 1834.7,
-   "viirs_cells": 86,
-   "viirs_detections": 115,
+   "activity": 3.939,
+   "frp_mw": 1815.4,
+   "viirs_cells": 67,
+   "viirs_detections": 95,
    "day": {
-    "activity": 2.839,
+    "activity": 2.719,
     "passes": 2,
-    "frp_mw": 1378.8,
-    "viirs_cells": 38,
+    "frp_mw": 1378.9,
+    "viirs_cells": 37,
     "viirs_detections": 50
    },
    "night": {
-    "activity": 1.192,
+    "activity": 1.22,
     "passes": 2,
-    "frp_mw": 455.9,
-    "viirs_cells": 48,
-    "viirs_detections": 65
+    "frp_mw": 436.6,
+    "viirs_cells": 30,
+    "viirs_detections": 45
    },
    "epochs": [
-    "2.0NRT"
+    "2"
    ]
   },
   "2026-10-01": {
@@ -227926,16 +227926,16 @@
    "date": "2026-12-15",
    "status": "nrt",
    "sensor": "NOAA20",
-   "activity": 12.006,
-   "frp_mw": 2245.7,
-   "viirs_cells": 129,
-   "viirs_detections": 185,
+   "activity": 10.502,
+   "frp_mw": 2157.8,
+   "viirs_cells": 125,
+   "viirs_detections": 174,
    "day": {
-    "activity": 11.359,
+    "activity": 9.855,
     "passes": 2,
-    "frp_mw": 2202.7,
-    "viirs_cells": 91,
-    "viirs_detections": 143
+    "frp_mw": 2114.8,
+    "viirs_cells": 87,
+    "viirs_detections": 132
    },
    "night": {
     "activity": 0.647,
@@ -227945,8 +227945,33 @@
     "viirs_detections": 42
    },
    "epochs": [
-    "2.0NRT",
-    "2.1URT"
+    "2.0NRT"
+   ]
+  },
+  "2026-12-16": {
+   "date": "2026-12-16",
+   "status": "nrt",
+   "sensor": "NOAA20",
+   "activity": 4.9,
+   "frp_mw": 389.2,
+   "viirs_cells": 90,
+   "viirs_detections": 141,
+   "day": {
+    "activity": 0,
+    "passes": 0,
+    "frp_mw": 0,
+    "viirs_cells": 0,
+    "viirs_detections": 0
+   },
+   "night": {
+    "activity": 4.9,
+    "passes": 2,
+    "frp_mw": 389.2,
+    "viirs_cells": 90,
+    "viirs_detections": 141
+   },
+   "epochs": [
+    "2.0NRT"
    ]
   }
  }
