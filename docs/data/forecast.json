@@ -3,54 +3,54 @@
   "kind": "experimental_forecast",
   "model": "mistralai/Timestral-5M",
   "model_revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
-  "origin_utc_date": "2026-12-18",
-  "latest_reported_date": "2026-12-18",
-  "calendar_generated_utc": "2026-12-19T13:22:07+00:00",
-  "generated_utc": "2026-12-19T13:22:50+00:00",
+  "origin_utc_date": "2026-12-19",
+  "latest_reported_date": "2026-12-19",
+  "calendar_generated_utc": "2026-12-20T13:30:55+00:00",
+  "generated_utc": "2026-12-20T13:31:41+00:00",
   "unit": "MODIS-Aqua-equivalent occupied 1 km\u00b2 grid cells",
   "warning": "Experimental forecast of satellite-detected activity; not a fire-risk forecast or emergency guidance.",
   "predictions": [
     {
-      "date": "2026-12-20",
-      "median": 0.854,
-      "q10": 0.016,
-      "q90": 5.968
-    },
-    {
       "date": "2026-12-21",
-      "median": 1.326,
-      "q10": 0.044,
-      "q90": 10.069
+      "median": 1.308,
+      "q10": 0.059,
+      "q90": 9.641
     },
     {
       "date": "2026-12-22",
-      "median": 2.035,
-      "q10": 0.075,
-      "q90": 15.259
+      "median": 1.837,
+      "q10": 0.088,
+      "q90": 13.641
     },
     {
       "date": "2026-12-23",
-      "median": 2.047,
-      "q10": 0.069,
-      "q90": 16.148
+      "median": 1.672,
+      "q10": 0.062,
+      "q90": 13.552
     },
     {
       "date": "2026-12-24",
-      "median": 1.528,
-      "q10": 0.047,
-      "q90": 13.481
+      "median": 1.305,
+      "q10": 0.033,
+      "q90": 11.958
     },
     {
       "date": "2026-12-25",
-      "median": 1.03,
-      "q10": 0.041,
-      "q90": 10.204
+      "median": 1.0,
+      "q10": 0.023,
+      "q90": 9.905
     },
     {
       "date": "2026-12-26",
-      "median": 0.801,
-      "q10": 0.033,
-      "q90": 8.112
+      "median": 0.733,
+      "q10": 0.012,
+      "q90": 7.571
+    },
+    {
+      "date": "2026-12-27",
+      "median": 0.665,
+      "q10": 0.007,
+      "q90": 7.153
     }
   ],
   "validation": {
