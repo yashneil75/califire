@@ -1,0 +1,5 @@
+region_id,source,first_day,last_day,days_downloaded,days_missing,missing_first,missing_last
+US-CA,MODIS_SP,2000-11-01,2026-08-31,9435,0,,
+US-CA,VIIRS_SNPP_SP,2012-01-20,2026-07-31,5307,0,,
+US-CA,VIIRS_NOAA20_SP,2018-04-01,2026-07-31,3044,0,,
+US-CA,VIIRS_NOAA21_SP,2023-03-01,2026-07-31,1249,0,,

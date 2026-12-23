@@ -1,154 +1,90 @@
-"""Build the six-slide demo PDF and editable PowerPoint from local screenshots."""
-from html import escape
+"""Build the editable NASA Space Apps submission deck. Run: python submission/build_slides.py"""
+import json
 from pathlib import Path
-
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
 from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches, Pt
-from playwright.sync_api import sync_playwright
-from PIL import Image
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.shapes import MSO_SHAPE
 
-HERE = Path(__file__).resolve().parent
-SITE = "https://yashneil75.github.io/califire/"
-INK, MUTED, BLUE, EMBER = "17202A", "596575", "0868D7", "BD4D29"
-CREAM, WHITE, LINE = "F8F6F1", "FFFFFF", "DDD8CF"
-
-SLIDES = [
-    ("01 / THE IDEA", "California,\nday by day.",
-     "A satellite fire-activity calendar for exploring California's past and present.",
-     ["NASA Space Apps Challenge 2026", "Harmonization of MODIS and VIIRS Hot Spots"], "calendar.png"),
-    ("02 / THE PROBLEM", "One fire record.\nDifferent sensors.",
-     "MODIS and VIIRS observe at different resolutions, sensitivities and times. Raw detections cannot simply be compared as one continuous record.",
-     ["MODIS: longer history", "VIIRS: finer detection", "Our focus: California"], None),
-    ("03 / THE METHOD", "From observations\nto an activity index.",
-     "NASA FIRMS hotspots are filtered to California and grouped into satellite passes.",
-     ["1  Filter detection centres to the state", "2  Count occupied 1 km grid cells", "3  Estimate MODIS-Aqua-like activity from VIIRS", "4  Sum passes by day; refresh the calendar and map"], None),
-    ("04 / THE CALENDAR", "Explore a day.\nSee the context.",
-     "Open any reported day to inspect the activity index, radiative power and day/night observations.",
-     ["Daily calendar", "Day and night breakdown", "Historical context"], "calendar.png"),
-    ("05 / THE ARCHIVE", "See the pattern\nacross years.",
-     "Compare months across the archive, then explore where the reported activity is concentrated on the map.",
-     ["Monthly archive from 2000", "Interactive California map", "Year-range controls"], "archive.png"),
-    ("06 / USE WITH CARE", "Useful context.\nClear limits.",
-     "An experimental activity index—not burned area, a fire count, a forecast or an emergency alert.",
-     ["Blank days do not mean zero fire.", "NOAA-20 estimates are provisional.", "NASA FIRMS · Source Cooperative · Natural Earth", "AI-assisted development: Codex, Claude Code, OpenCode"], "map.png"),
-]
-
-
-def color(hexcode):
-    return RGBColor.from_string(hexcode)
-
-
-def text_box(slide, text, x, y, w, h, size, *, shade=INK, bold=False):
-    shape = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = shape.text_frame
-    tf.clear(); tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.01)
-    tf.margin_top = tf.margin_bottom = Inches(0.01)
-    for i, line in enumerate(text.split("\n")):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.text = line
-        p.font.name = "Aptos"
-        p.font.size = Pt(size)
-        p.font.bold = bold
-        p.font.color.rgb = color(shade)
-        p.space_after = Pt(2)
-    return shape
-
-
-def rect(slide, x, y, w, h, fill, *, border=None):
-    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-    s.fill.solid(); s.fill.fore_color.rgb = color(fill)
-    if border:
-        s.line.color.rgb = color(border)
-    else:
-        s.line.fill.background()
+ROOT = Path(__file__).resolve().parent.parent
+prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
+BG='101B24'; PAPER='F6F3EC'; MUTED='B3C0C4'; ACCENT='FFB86C'; TEAL='79D1BA'; PURPLE='D8BEFF'
+def rgb(c): return RGBColor.from_string(c)
+def rect(s,x,y,w,h,color):
+    sh=s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)); sh.fill.solid(); sh.fill.fore_color.rgb=rgb(color); sh.line.fill.background(); return sh
+def text(s, x,y,w,h, value, size=20, color=PAPER, bold=False, font='Aptos', align=None):
+    box=s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)); tf=box.text_frame; tf.clear(); tf.word_wrap=True
+    tf.margin_left=tf.margin_right=Inches(.02); tf.margin_top=Inches(.02); tf.margin_bottom=0
+    p=tf.paragraphs[0]; p.text=value; p.font.name=font; p.font.size=Pt(size); p.font.bold=bold; p.font.color.rgb=rgb(color)
+    if align: p.alignment=align
+    return box
+def slide(kicker,title,sub=None):
+    s=prs.slides.add_slide(prs.slide_layouts[6]); s.background.fill.solid(); s.background.fill.fore_color.rgb=rgb(BG)
+    text(s,.65,.35,11,.28,kicker.upper(),10,TEAL,True); text(s,.65,.85,12,1.0,title,32,PAPER,True)
+    if sub: text(s,.68,1.82,11.9,.55,sub,15,MUTED)
+    rect(s,.65,7.1,12,.012,'40535A'); text(s,.68,7.17,10,.2,'YASH + SHRIHAN  /  NASA SPACE APPS',9,MUTED,True); text(s,12,7.14,.6,.25,f'{len(prs.slides):02}',10,MUTED,align=PP_ALIGN.RIGHT)
     return s
+def pic(s,path,x,y,w): s.shapes.add_picture(str(ROOT/path), Inches(x), Inches(y), width=Inches(w))
+def line(s,x,y,n,title,body):
+    text(s,x,y,.5,.5,n,18,ACCENT,True); text(s,x+.55,y,5.3,.4,title,20,PAPER,True); text(s,x+.55,y+.48,5.2,.75,body,15,MUTED)
 
+s=slide('NASA Space Apps Challenge','Califire', 'A clearer record of California’s satellite-detected fire activity')
+text(s,.7,2.7,5.7,1.2,'See the past.\nExplore what comes next.',30,PAPER,True)
+text(s,.72,4.55,5.4,1,'A harmonized fire calendar with an experimental seven-day Timestral forecast.',18,MUTED)
+pic(s,'docs/demo/1-latest-home.png',7.0,2.37,5.65)
+text(s,.72,6.55,5,.3,'YASH  +  SHRIHAN  /  MAIN PROJECT REPOSITORY',12,TEAL,True)
 
-def powerpoint():
-    prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
-    for number, (label, title, subtitle, bullets, img) in enumerate(SLIDES, 1):
-        slide = prs.slides.add_slide(prs.slide_layouts[6])
-        slide.background.fill.solid(); slide.background.fill.fore_color.rgb = color(CREAM)
-        rect(slide, .55, .48, .12, .24, EMBER)
-        text_box(slide, label, .85, .48, 4.8, .28, 11, shade=EMBER, bold=True)
-        text_box(slide, title, .85, 1.0, 6.0, 1.5, 34, bold=True)
-        text_box(slide, subtitle, .87, 2.6, 5.15, 1.05, 17, shade=MUTED)
-        start = 4.0 if len(bullets) <= 3 else 3.85
-        for i, item in enumerate(bullets):
-            rect(slide, .9, start + i*.43, .08, .08, BLUE)
-            text_box(slide, item, 1.12, start - .07 + i*.43, 5.15, .4, 14, shade=INK)
-        if img:
-            rect(slide, 6.6, 1.04, 6.12, 4.95, WHITE, border=LINE)
-            image_path = HERE / 'assets' / img
-            with Image.open(image_path) as screenshot:
-                width, height = screenshot.size
-            shown_w = min(5.92, 4.75 * width / height)
-            shown_h = shown_w * height / width
-            slide.shapes.add_picture(str(image_path), Inches(6.7 + (5.92-shown_w)/2),
-                                     Inches(1.14 + (4.75-shown_h)/2), width=Inches(shown_w))
-        else:
-            rect(slide, 6.6, 1.04, 6.12, 4.95, WHITE, border=LINE)
-            if number == 2:
-                text_box(slide, "2000  →  2011", 7.1, 1.65, 4.8, .55, 25, bold=True)
-                text_box(slide, "MODIS observations", 7.1, 2.18, 4.8, .4, 16, shade=MUTED)
-                rect(slide, 7.1, 2.85, 4.85, .04, LINE)
-                text_box(slide, "2012  →  PRESENT", 7.1, 3.2, 4.8, .55, 25, bold=True, shade=BLUE)
-                text_box(slide, "VIIRS activity estimates", 7.1, 3.75, 4.8, .4, 16, shade=MUTED)
-                text_box(slide, "Sensor and coverage differences remain.", 7.1, 4.6, 5.0, .5, 14, shade=EMBER)
-            else:
-                for i, (head, body) in enumerate([( "NASA FIRMS", "MODIS + VIIRS detections"), ("CALIFORNIA", "State boundary + 1 km grid"), ("MODEL", "MODIS-Aqua-like estimates"), ("EXPLORE", "Calendar + archive + map")]):
-                    yy = 1.42 + i * 1.02
-                    text_box(slide, head, 7.1, yy, 4.8, .3, 12, shade=BLUE, bold=True)
-                    text_box(slide, body, 7.1, yy+.32, 4.9, .35, 16)
-        text_box(slide, "CALIFIRE", .85, 6.93, 4.5, .25, 10, shade=MUTED, bold=True)
-        link = text_box(slide, "OPEN THE LIVE PROJECT  ↗", 8.7, 6.9, 3.6, .3, 11, shade=BLUE, bold=True)
-        link.text_frame.paragraphs[0].runs[0].hyperlink.address = SITE
-        text_box(slide, f"{number:02d} / 06", 12.1, 6.92, .7, .25, 10, shade=MUTED)
-    output = HERE / "Califire-Demo.pptx"
-    prs.save(output)
-    assert len(prs.slides) == 6
-    print('Created', output)
+s=slide('01  /  The challenge & data','From satellite detections to a shared scale','MODIS and VIIRS detect different numbers of hotspots. We harmonize NASA FIRMS observations onto one comparable scale.')
+for x,n,t,b in [(0.8,'01','Collect','MODIS + VIIRS detections'),(3.9,'02','Clean & grid','Filter, deduplicate and clip'),(7.0,'03','Harmonize','Learn monthly conversion factors'),(10.1,'04','Explore','Calendar, map and downloads')]:
+    rect(s,x,3.0,2.55,2.1,'20333D'); text(s,x+.2,3.2,2,.3,n,12,TEAL,True); text(s,x+.2,3.72,2.2,.4,t,19,PAPER,True); text(s,x+.2,4.3,2.15,.6,b,14,MUTED)
+text(s,.85,5.8,11.6,.7,'Missing satellite observations stay missing. Counts describe detected hotspots, not individual fires or burned area.',17,ACCENT)
 
+s=slide('02  /  Updated features','Explore the record at different scales','Draw an area or enter coordinates; Latest, Archive, comparisons and CSV downloads follow the same selection.')
+pic(s,'docs/demo/2-map-area.png',.7,2.5,6.0); pic(s,'docs/demo/5-archive-2020.png',6.85,2.5,5.8)
+text(s,.8,6.38,5.7,.3,'MAP  /  Select an area and inspect daily details',13,TEAL,True); text(s,6.95,6.38,5.7,.3,'ARCHIVE  /  Compare seasons and anomalies',13,TEAL,True)
 
-def pdf():
-    pages = []
-    for number, (label, title, subtitle, bullets, img) in enumerate(SLIDES, 1):
-        items = ''.join(f'<li>{escape(b)}</li>' for b in bullets)
-        if img:
-            right = f'<div class="picture"><img src="assets/{img}"></div>'
-        elif number == 2:
-            right = '<div class="panel"><strong>2000 → 2011</strong><span>MODIS observations</span><hr><strong class="blue">2012 → PRESENT</strong><span>VIIRS activity estimates</span><p>Sensor and coverage differences remain.</p></div>'
-        else:
-            right = '<div class="panel steps"><b>NASA FIRMS</b><span>MODIS + VIIRS detections</span><b>CALIFORNIA</b><span>State boundary + 1 km grid</span><b>MODEL</b><span>MODIS-Aqua-like estimates</span><b>EXPLORE</b><span>Calendar + archive + map</span></div>'
-        pages.append(f'<section><div class="label">{escape(label)}</div><div class="left"><h1>{escape(title).replace(chr(10),"<br>")}</h1><p class="subtitle">{escape(subtitle)}</p><ul>{items}</ul></div>{right}<footer><b>CALIFIRE</b><a href="{SITE}">OPEN THE LIVE PROJECT ↗</a><span>{number:02} / 06</span></footer></section>')
-    html = '''<!doctype html><html><head><meta charset="utf-8"><style>
-      @page { size: 13.333in 7.5in; margin: 0 } * {box-sizing:border-box}
-      body {margin:0; font-family:Arial,sans-serif; color:#17202a}
-      section {position:relative; width:13.333in;height:7.5in;overflow:hidden;background:#f8f6f1;page-break-after:always}
-      section:last-child {page-break-after:auto}.label {position:absolute;left:.85in;top:.49in;font-size:11pt;font-weight:700;color:#bd4d29;letter-spacing:.04em}
-      .label:before {content:"";position:absolute;left:-.3in;top:0;width:.12in;height:.22in;background:#bd4d29}
-      .left {position:absolute;left:.85in;top:1.0in;width:5.15in} h1 {font-size:34pt;line-height:1.12;letter-spacing:-.03em;margin:0;height:1.45in}
-      .subtitle {font-size:17pt;line-height:1.3;color:#596575;margin:.15in 0 0;height:1.2in}
-      ul {list-style:none;margin:.2in 0 0;padding:0;font-size:14pt}li {position:relative;margin:0 0 .22in .27in}li:before {content:"";position:absolute;left:-.23in;top:.08in;width:.08in;height:.08in;background:#0868d7}
-      .picture,.panel {position:absolute;left:6.6in;top:1.04in;width:6.12in;height:4.95in;background:white;border:1px solid #ddd8cf}
-      .picture {padding:.1in;display:flex;align-items:center;justify-content:center}.picture img {width:100%;height:100%;object-fit:contain}
-      .panel {padding:.55in}.panel strong {display:block;font-size:25pt;margin:.1in 0}.panel span {display:block;color:#596575;font-size:16pt}.panel hr {border:0;border-top:1px solid #ddd8cf;margin:.5in 0}.panel p{color:#bd4d29;font-size:14pt;margin-top:.5in}.blue,.steps b{color:#0868d7}.steps b{display:block;font-size:12pt;margin:.08in 0}.steps span{margin-bottom:.28in;color:#17202a}
-      footer{position:absolute;bottom:.34in;left:.85in;right:.55in;font-size:10pt;color:#596575;display:flex;align-items:center;justify-content:space-between}
-      footer a{font-size:11pt;font-weight:bold;color:#0868d7;text-decoration:none;margin-left:auto;margin-right:.7in}
-    </style></head><body>''' + ''.join(pages) + '</body></html>'
-    path = HERE / 'demo-slides.html'; path.write_text(html, encoding='utf-8')
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1280, "height": 720})
-        page.goto(path.as_uri(), wait_until='load')
-        page.pdf(path=str(HERE / 'Califire-Demo.pdf'), print_background=True, prefer_css_page_size=True)
-        browser.close()
-    print('Created PDF')
+# Plot the forecast from this repository; never substitute the reference repository's output.
+forecast=json.loads((ROOT/'data/processed/regions/US-CA/forecast.json').read_text())
+s=slide('03  /  Timestral forecast','Timestral-5M, on our harmonized counts','730 days of log-transformed counts feed Timestral-5M. Missing days stay missing. Output: seven days with percentile bounds.')
+cd=CategoryChartData(); cd.categories=[v['date'][5:] for v in forecast['predictions']]
+for key,label in [('q10','10th percentile'),('median','Median'),('q90','90th percentile')]: cd.add_series(label,[v[key] for v in forecast['predictions']])
+chart=s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(.85), Inches(2.6), Inches(7.3), Inches(3.8), cd).chart
+chart.has_legend=True; chart.legend.position=XL_LEGEND_POSITION.BOTTOM; chart.legend.include_in_layout=False; chart.legend.font.size=Pt(11); chart.legend.font.color.rgb=rgb(PAPER)
+for axis in (chart.category_axis,chart.value_axis): axis.tick_labels.font.size=Pt(11); axis.tick_labels.font.color.rgb=rgb(PAPER)
+chart.value_axis.minimum_scale=0
+for series,col in zip(chart.series,[MUTED,PURPLE,TEAL]): series.format.line.color.rgb=rgb(col); series.format.line.width=Pt(2)
+text(s,8.65,2.85,3.8,.3,'ARCHIVE FORECAST',12,PURPLE,True)
+text(s,8.65,3.4,3.8,.7,'1-7 Sep 2026',27,PAPER,True)
+text(s,8.65,4.35,3.7,1.5,'Origin: 31 Aug 2026. Purple days on Latest show medians and 10th-90th percentile bounds, in MODIS-equivalent hotspots/day.',18,MUTED)
+text(s,.85,6.55,11.6,.3,'Source: data/processed/regions/US-CA/forecast.json in the Yash-Shrihan repository. Historical projection; not a live forecast.',11,ACCENT)
 
+s=slide('04  /  Validation','Useful context, with clear limits','Retrospective seven-day forecasts: starts on the 1st and 15th of each month in 2023–2025; 504 reported days scored.')
+for x,title,value,desc in [(0.8,'TIMESTRAL','14.6','mean absolute error'),(4.9,'PERSISTENCE','14.4','repeat last observed day'),(9.0,'SEASONAL','18.9','median of earlier years')]:
+    rect(s,x,2.85,3.55,1.85,'20333D'); text(s,x+.2,3.05,3,.3,title,11,TEAL,True); text(s,x+.2,3.45,3,.65,value,32,PAPER,True); text(s,x+.2,4.2,3,.35,desc,13,MUTED)
+text(s,.85,5.15,11.7,.95,'The model underestimates the busiest 10% of days. Its 10th–90th percentile interval covered 76% of scored days. This is not a wildfire risk or emergency tool.',17,ACCENT)
+text(s,.85,6.35,11.7,.3,'Backtest uses the current archive, not data as it was available at each historical start.',12,MUTED)
 
-if __name__ == '__main__':
-    powerpoint()
-    pdf()
+s=slide('05  /  Impact & next steps','Turn observations into understanding','Califire makes long-term fire activity easier to inspect, compare and communicate.')
+line(s,.75,2.65,'01','Investigate','Explore timing and geography with maps and a burning calendar.')
+line(s,.75,4.0,'02','Verify','Download data and inspect the harmonization and forecast methods.')
+line(s,.75,5.35,'03','Extend','Add more recent observations and evaluate forecasts prospectively before claiming live usefulness.')
+text(s,7.6,3.05,4.5,1.6,'Thank you.',36,PAPER,True); text(s,7.65,4.7,4.5,.9,'NASA FIRMS  ·  MODIS  ·  VIIRS\nMistral Timestral-5M',16,MUTED)
+
+s=slide('06  /  Project & evidence','Built in the Yash-Shrihan repository','Implementation, data, validation and submission materials live together in the main project.')
+for y,title,url in [(2.65,'Main project: NASA Space Apps - Yash and Shrihan','https://github.com/shrihanchada-rgb/NASA-Space-Apps---YASH-AND-SHRIHAN'),(3.65,'Project website','https://shrihanchada-rgb.github.io/NASA-Space-Apps---YASH-AND-SHRIHAN/'),(4.65,'Forecast method attribution: yashneil75/califire (MIT)','https://github.com/yashneil75/califire'),(5.65,'Timestral model and inference code','https://github.com/mistralai/timestral')]:
+    box=text(s,.8,y,11.8,.4,title,20,TEAL,True); box.text_frame.paragraphs[0].runs[0].hyperlink.address=url
+    text(s,.8,y+.43,11.8,.3,url,11,MUTED)
+
+# Speaker notes identify the main project and the evidence snapshot.
+for sl in prs.slides:
+    sl.notes_slide.notes_text_frame.text = ('Main project: shrihanchada-rgb/NASA-Space-Apps---YASH-AND-SHRIHAN. '
+        'Snapshot d58fa86 plus local forecasting reliability/deployment updates. '
+        'Feature evidence: web/README.md and docs/demo.md. Forecast values and backtest: '
+        'data/processed/regions/US-CA/forecast.json. Archive ends 2026-08-31. '
+        'Forecast method adapted from yashneil75/califire; inference uses Mistral Timestral-5M.')
+
+assert len(prs.slides) == 7, 'Submission must contain exactly seven slides'
+out=ROOT/'submission/Yash-Shrihan-Submission.pptx'; prs.save(out); print(f'Wrote {out} ({len(prs.slides)} slides)')
